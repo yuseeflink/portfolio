@@ -655,9 +655,6 @@ section[id] { scroll-margin-block-start: 86px; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .btn, .browser, .service { transition: none; }
   .site-header, .hero-inner > *, .hero h1 { animation: none !important; }
-  .orbit-stage.is-live { height: auto; }
-  .orbit-stage.is-live .orbit { display: grid; position: static; }
-  .orbit-stage.is-live .d-card { position: static; width: auto; transform: none !important; opacity: 1 !important; }
 }
 
 /* ---------- responsive ---------- */
@@ -691,15 +688,10 @@ section[id] { scroll-margin-block-start: 86px; }
 
 
 
-/* ---------- design / product ads (circular carousel) ---------- */
+/* ---------- design / product ads (pure-CSS circular carousel) ---------- */
 .section-design { padding-block: clamp(58px, 8vw, 92px); }
-.orbit-stage { position: relative; margin-top: 24px; overflow: hidden; }
-.orbit {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  align-items: stretch;
-}
+.orbit-stage { position: relative; height: 500px; margin-top: 24px; overflow: hidden; --spread: 118%; }
+.orbit { position: absolute; inset: 0; }
 .d-card {
   margin: 0;
   border: 1px solid rgba(255,255,255,.08);
@@ -728,31 +720,38 @@ section[id] { scroll-margin-block-start: 86px; }
   color: #d9a84e;
 }
 .d-card h3 { font-size: 16px; margin: 0; }
+.orbit-hint { margin: 22px 0 0; text-align: center; font-size: 13px; color: #8d8d93; }
 
-.orbit-hint {
-  margin: 22px 0 0;
-  text-align: center;
-  font-size: 13px;
-  color: #8d8d93;
-}
-
-/* live orbit (JS turns this on) */
-.orbit-stage.is-live { height: 480px; }
-.orbit-stage.is-live .orbit { display: block; position: absolute; inset: 0; }
-.orbit-stage.is-live .d-card {
+/* three fixed slots, endless CSS loop: centre -> left -> (fade) right -> centre */
+.orbit .d-card {
   position: absolute;
   left: 50%;
   top: 50%;
   width: 300px;
-  transform: translate(-50%, -50%);
+  animation: ringCycle 15s linear infinite;
   will-change: transform, opacity;
-  backface-visibility: hidden;
 }
+.orbit .d-card:nth-child(2) { animation-delay: -5s; }
+.orbit .d-card:nth-child(3) { animation-delay: -10s; }
+
+@keyframes ringCycle {
+  0%     { transform: translate(-50%,-50%) translateX(0) scale(1); opacity: 1; z-index: 3; }
+  20%    { transform: translate(-50%,-50%) translateX(0) scale(1); opacity: 1; z-index: 3; }
+  27%    { transform: translate(-50%,-50%) translateX(calc(-1 * var(--spread))) scale(.86); opacity: .8; z-index: 2; }
+  50%    { transform: translate(-50%,-50%) translateX(calc(-1 * var(--spread))) scale(.86); opacity: .8; z-index: 2; }
+  53%    { transform: translate(-50%,-50%) translateX(calc(-1 * var(--spread))) scale(.86); opacity: 0; z-index: 2; }
+  53.01% { transform: translate(-50%,-50%) translateX(var(--spread)) scale(.86); opacity: 0; z-index: 2; }
+  58%    { transform: translate(-50%,-50%) translateX(var(--spread)) scale(.86); opacity: .8; z-index: 2; }
+  78%    { transform: translate(-50%,-50%) translateX(var(--spread)) scale(.86); opacity: .8; z-index: 2; }
+  85%    { transform: translate(-50%,-50%) translateX(0) scale(1); opacity: 1; z-index: 3; }
+  100%   { transform: translate(-50%,-50%) translateX(0) scale(1); opacity: 1; z-index: 3; }
+}
+
 @media (max-width: 720px) {
-  .orbit { grid-template-columns: 1fr; gap: 16px; }
-  .orbit-stage.is-live { height: 330px; }
-  .orbit-stage.is-live .d-card { width: 168px; }
+  .orbit-stage { height: 360px; --spread: 104%; }
+  .orbit .d-card { width: 176px; }
   .d-card h3 { font-size: 14px; }
+  .orbit .d-card figcaption { display: none; }
 }
 
 /* ---------- calm entrance + scroll animations ---------- */
@@ -802,13 +801,4 @@ section[id] { scroll-margin-block-start: 86px; }
   }
   .nav-mobile a:hover { border-color: rgba(217,168,78,.4); color: #fff; }
   section[id] { scroll-margin-block-start: 132px; }
-}
-
-/* slot carousel motion */
-.orbit-stage.is-live .d-card { transition: transform .95s cubic-bezier(.4, 0, .2, 1), opacity .5s ease; }
-.orbit-stage.is-live .d-card.is-swap { opacity: 0 !important; transition: opacity .35s ease; }
-
-@media (max-width: 720px) {
-  .orbit-stage.is-live .d-card figcaption { transition: opacity .4s ease; }
-  .orbit-stage.is-live .d-card:not(.is-center) figcaption { opacity: 0; }
 }
