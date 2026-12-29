@@ -803,3 +803,12 @@ section[id] { scroll-margin-block-start: 86px; }
   .nav-mobile a:hover { border-color: rgba(217,168,78,.4); color: #fff; }
   section[id] { scroll-margin-block-start: 132px; }
 }
+
+/* slot carousel motion */
+.orbit-stage.is-live .d-card { transition: transform .95s cubic-bezier(.4, 0, .2, 1), opacity .5s ease; }
+.orbit-stage.is-live .d-card.is-swap { opacity: 0 !important; transition: opacity .35s ease; }
+
+@media (max-width: 720px) {
+  .orbit-stage.is-live .d-card figcaption { transition: opacity .4s ease; }
+  .orbit-stage.is-live .d-card:not(.is-center) figcaption { opacity: 0; }
+}
