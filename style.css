@@ -266,6 +266,7 @@ p { margin: 0; }
 
 /* ---------- sections ---------- */
 .section { padding-block: clamp(58px, 8vw, 92px); }
+section[id] { scroll-margin-block-start: 86px; }
 #work { padding-block-start: clamp(30px, 4vw, 48px); }
 .section-alt { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-block: 1px solid var(--line); }
 
@@ -613,15 +614,15 @@ p { margin: 0; }
 /* ---------- floating WhatsApp ---------- */
 .wa-fab {
   position: fixed;
-  inset-block-end: 22px;
-  inset-inline-start: 22px;
+  inset-block-end: 18px;
+  inset-inline-start: 18px;
   z-index: 60;
   display: inline-flex;
   align-items: center;
   gap: 0;
-  height: 56px;
+  height: 52px;
   padding: 0;
-  width: 56px;
+  width: 52px;
   justify-content: center;
   border-radius: 999px;
   background: #25d366;
@@ -630,7 +631,7 @@ p { margin: 0; }
   transition: transform 0.2s var(--ease), width 0.28s var(--ease), padding 0.28s var(--ease), box-shadow 0.25s var(--ease);
 }
 .wa-fab:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -12px rgba(37, 211, 102, 0.7), 0 6px 18px rgba(0, 0, 0, 0.4); }
-.wa-fab svg { flex: 0 0 auto; }
+.wa-fab svg { flex: 0 0 auto; width: 25px; height: 25px; }
 .wa-fab-label {
   max-width: 0;
   overflow: hidden;
