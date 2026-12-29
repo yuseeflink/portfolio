@@ -480,68 +480,6 @@
   }
 })();
 </script>
-<script>
-(function () {
-  var stage = document.getElementById('orbitStage');
-  var ring = document.getElementById('orbit');
-  if (!stage || !ring) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var cards = [].slice.call(ring.querySelectorAll('.d-card'));
-  if (reduce || cards.length < 2) return;
-
-  stage.classList.add('is-live');
-
-  var POS = [{ x: 1 }, { x: 0 }, { x: -1 }];
-  var slots = cards.map(function (_, i) { return i; });
-  var spread = window.innerWidth < 720 ? 106 : 118;
-  var timer = null;
-
-  function place(card, s) {
-    var p = POS[s];
-    var ax = Math.abs(p.x);
-    card.style.transform = 'translate(-50%, -50%) translateX(' + (p.x * spread).toFixed(1) + '%) scale(' + (1 - 0.14 * ax).toFixed(2) + ')';
-    card.style.opacity = ax === 0 ? '1' : '0.78';
-    if (ax === 0) { card.classList.add('is-center'); } else { card.classList.remove('is-center'); }
-    card.style.zIndex = String(10 + Math.round((1 - ax) * 10));
-  }
-
-  function paintAll() { cards.forEach(function (c, i) { place(c, slots[i]); }); }
-
-  function step() {
-    cards.forEach(function (c, i) {
-      var from = slots[i];
-      var to = (from + 1) % 3;
-      if (from === 2 && to === 0) {
-        c.classList.add('is-swap');
-        setTimeout(function () {
-          slots[i] = to;
-          place(c, to);
-          requestAnimationFrame(function () { c.classList.remove('is-swap'); });
-        }, 430);
-      } else {
-        slots[i] = to;
-        place(c, to);
-      }
-    });
-  }
-
-  function start() { if (!timer) timer = setInterval(step, 4200); }
-  function stop() { clearInterval(timer); timer = null; }
-
-  window.addEventListener('resize', function () {
-    spread = window.innerWidth < 720 ? 106 : 118;
-    paintAll();
-  });
-
-  paintAll();
-  start();
-
-  stage.addEventListener('mouseenter', stop);
-  stage.addEventListener('mouseleave', start);
-  stage.addEventListener('focusin', stop);
-  stage.addEventListener('focusout', start);
-})();
-</script>
 
 </body>
 </html>
