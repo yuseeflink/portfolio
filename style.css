@@ -684,3 +684,19 @@ section[id] { scroll-margin-block-start: 86px; }
   .hero h1 { font-size: clamp(2.7rem, 13.5vw, 3.4rem); letter-spacing: -0.02em; }
   .hero-inner { padding-inline: 0; }
 }
+
+/* ---------- extra shots inside a project ---------- */
+.shots { display: flex; gap: 10px; margin: 16px 0 6px; }
+.shots a {
+  flex: 1 1 0;
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.09);
+  background: #101012;
+  line-height: 0;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .35s ease;
+}
+.shots a:hover { transform: translateY(-3px); border-color: rgba(217,168,78,.4); }
+.shots img { display: block; width: 100%; height: 92px; object-fit: cover; object-position: top; }
+@media (max-width: 560px) { .shots img { height: 78px; } }
